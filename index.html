@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Store Service Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Campus Store service counter</h1>
+    <p>Stock, promotions, new customers and tech news on one screen.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===== Task 2: Stock and promotion panel ===== -->
+    <section class="panel catalogue" aria-labelledby="stock-title">
+      <h2 id="stock-title">Stock and promotions</h2>
+
+      <div class="promo-tag" aria-live="polite">
+        <div>
+          <span class="promo-label">Laptop Pro, 15% off</span>
+          <span class="promo-line">Original price: <strong id="laptop-original">–</strong></span>
+          <span class="promo-line">Promotional price: <strong id="laptop-promo" class="promo-price">–</strong></span>
+        </div>
+      </div>
+
+      <h3>Opening catalogue <span class="count" id="catalogue-count"></span></h3>
+      <p class="hint">Select a product to see its description.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Product</th><th>Category</th><th class="num">List price</th><th>In stock</th></tr>
+          </thead>
+          <tbody id="catalogue-body"></tbody>
+        </table>
+      </div>
+      <p id="product-sentence" class="sentence" aria-live="polite">Select a product above.</p>
+
+      <div class="facts">
+        <div>
+          <h3>Electronics in stock</h3>
+          <ul id="electronics-list"></ul>
+        </div>
+        <div>
+          <h3>Combined list price</h3>
+          <p class="big" id="total-price">–</p>
+          <p class="hint">One unit of each original product, including the out-of-stock mug.</p>
+        </div>
+      </div>
+
+      <h3>Catalogue preview with new keyboard</h3>
+      <button type="button" id="preview-btn" class="btn secondary">Preview six-product catalogue</button>
+      <p id="preview-summary" class="hint" aria-live="polite"></p>
+      <ul id="preview-list" class="preview-list"></ul>
+    </section>
+
+    <div class="side">
+
+      <!-- ===== Task 3: Customer welcome card ===== -->
+      <section class="panel" aria-labelledby="customer-title">
+        <h2 id="customer-title">Customer welcome card</h2>
+        <button type="button" id="load-customer-btn" class="btn">Load demo customer</button>
+        <div id="customer-card" class="customer-card" aria-live="polite">
+          <p class="hint">No customer loaded yet.</p>
+        </div>
+      </section>
+
+      <!-- ===== Task 1: News ===== -->
+      <section class="panel" aria-labelledby="news-title">
+        <h2 id="news-title">Technology headlines</h2>
+        <div id="news-panel" aria-live="polite"></div>
+      </section>
+
+      <!-- Testing helpers for the acceptance checks -->
+      <section class="panel test-panel" aria-labelledby="test-title">
+        <h2 id="test-title">Test controls</h2>
+        <p class="hint">Tick a box to force that operation to fail, then run it again.</p>
+        <label><input type="checkbox" id="fail-news"> Fail the news request</label>
+        <label><input type="checkbox" id="fail-profile"> Fail the customer profile request</label>
+        <label><input type="checkbox" id="fail-bio"> Fail the welcome message</label>
+        <button type="button" id="reload-news-btn" class="btn secondary">Reload news</button>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
